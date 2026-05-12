@@ -1,0 +1,46 @@
+node_modules
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+/.vite
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+pip-wheel-metadata/
+*.egg-info/
+*.eggs/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+
+# Environment files (ignore real .env files but keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# IDEs and editors
+.vscode/
+.idea/
+
+# Logs
+logs/
+*.log
+
+# Misc
+coverage/
+.coverage
+htmlcov/
+
+# Backend/frontend specific
+backend/admin-dashboard/node_modules/
+backend/admin-dashboard/dist/
