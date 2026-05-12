@@ -78,7 +78,7 @@ cp .env.example .env
 
 | Variable | Description |
 |----------|-------------|
-| `VITE_API_URL` | Base URL of the backend API (e.g., `http://localhost:8000/insight/v1`) |
+| `VITE_API_URL` | Base URL of the backend API (e.g., `http://127.0.0.1:8081/insight/api/v1`) |
 
 ---
 

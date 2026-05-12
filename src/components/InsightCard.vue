@@ -16,7 +16,7 @@ const scoreWidth = computed(() => Math.min(100, props.insight.trending_score).to
 
 <template>
   <div
-    class="glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col"
+    class="form-card rounded-2xl overflow-hidden flex flex-col"
     v-motion
     :initial="{ opacity: 0, y: 20 }"
     :visibleOnce="{ opacity: 1, y: 0, transition: { delay: (index || 0) * 60, duration: 350 } }"
@@ -24,8 +24,8 @@ const scoreWidth = computed(() => Math.min(100, props.insight.trending_score).to
     <!-- Accent line -->
     <div class="h-[2px] w-full" :style="{
       background: insight.is_trending
-        ? 'linear-gradient(90deg, transparent, #d0bcff, transparent)'
-        : 'linear-gradient(90deg, transparent, #494454, transparent)'
+        ? 'linear-gradient(90deg, transparent, var(--color-primary-fixed-dim), transparent)'
+        : 'linear-gradient(90deg, transparent, var(--color-outline-variant), transparent)'
     }" />
 
     <div class="p-5 flex flex-col flex-1 gap-3">
@@ -42,7 +42,7 @@ const scoreWidth = computed(() => Math.min(100, props.insight.trending_score).to
 
       <!-- Title -->
       <RouterLink :to="`/dashboard/insights/${insight.id}`" class="group">
-        <h3 class="text-sm font-semibold leading-snug transition-colors group-hover:text-[#d0bcff]"
+        <h3 class="text-sm font-semibold leading-snug transition-colors group-hover:text-[var(--color-primary-fixed-dim)]"
           style="color: var(--color-on-surface)">
           {{ insight.title }}
         </h3>
@@ -58,9 +58,9 @@ const scoreWidth = computed(() => Math.min(100, props.insight.trending_score).to
       <div>
         <div class="flex justify-between items-center mb-1">
           <span class="text-[10px] font-semibold uppercase tracking-wider" style="color:var(--color-outline)">Trending Score</span>
-          <span class="text-[10px] font-bold" style="color: #d0bcff">{{ insight.trending_score.toFixed(0) }}</span>
+          <span class="text-[10px] font-bold" style="color: var(--color-primary-fixed-dim)">{{ insight.trending_score.toFixed(0) }}</span>
         </div>
-        <div class="h-1 rounded-full" style="background: rgba(255,255,255,0.06)">
+        <div class="h-1 rounded-full" style="background: var(--color-surface-container-high)">
           <div class="h-1 rounded-full transition-all duration-700"
             :style="{ width: `${scoreWidth}%`, background: 'linear-gradient(90deg, #a078ff, #4edea3)' }" />
         </div>
@@ -77,7 +77,7 @@ const scoreWidth = computed(() => Math.min(100, props.insight.trending_score).to
           </span>
         </div>
         <a :href="insight.url" target="_blank" rel="noopener noreferrer"
-          class="flex items-center gap-1 text-[11px] font-semibold transition-colors hover:text-[#7bd0ff]"
+          class="flex items-center gap-1 text-[11px] font-semibold transition-colors hover:text-[var(--color-tertiary)]"
           style="color:var(--color-outline)">
           Read <ExternalLink :size="10" />
         </a>

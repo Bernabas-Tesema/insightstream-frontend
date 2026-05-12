@@ -35,7 +35,16 @@ api.interceptors.response.use(
   async (error) => {
     const originalRequest = error.config
 
+    const hasAccessToken = Boolean(Cookies.get('access_token'))
+    const isAuthEndpoint = typeof originalRequest?.url === 'string' && originalRequest.url.includes('/auth/')
+
     if (error.response?.status === 401 && !originalRequest._retry) {
+      // If the user is not authenticated (no access token), don't attempt refresh and don't force-redirect.
+      // This avoids cases like visiting /signup and being bounced to /login because a public call returned 401.
+      if (!hasAccessToken || isAuthEndpoint) {
+        return Promise.reject(error)
+      }
+
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject })
@@ -65,7 +74,10 @@ api.interceptors.response.use(
         processQueue(refreshError, null)
         Cookies.remove('access_token')
         if (typeof window !== 'undefined') {
-          window.location.href = '/login'
+          const path = window.location.pathname
+          if (path.startsWith('/dashboard') || path === '/onboarding') {
+            window.location.href = '/login'
+          }
         }
         return Promise.reject(refreshError)
       } finally {

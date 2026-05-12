@@ -82,7 +82,7 @@ async function handleSignup() {
     step.value = 1
     return
   }
-  if (selected.value.size === 0) {
+  if (topics.value.length > 0 && selected.value.size === 0) {
     toast.error('Please choose at least one topic')
     return
   }
@@ -94,10 +94,12 @@ async function handleSignup() {
     auth.setToken(token.access_token)
     auth.setUser(email.value, fullName.value)
 
-    try {
-      await apiSelectTopics({ ids: Array.from(selected.value) })
-    } catch {
-      /* best-effort */
+    if (selected.value.size > 0) {
+      try {
+        await apiSelectTopics({ ids: Array.from(selected.value) })
+      } catch {
+        /* best-effort */
+      }
     }
 
     toast.success('Account created')
@@ -273,13 +275,15 @@ async function handleSignup() {
               <div v-else key="step-topics" class="space-y-4">
                 <div class="text-center mb-1">
                   <h2 class="text-lg font-black" style="color: var(--color-on-background)">Choose topics</h2>
-                  <p class="text-sm mt-1" style="color:var(--color-outline)">Select at least one</p>
+                  <p class="text-sm mt-1" style="color:var(--color-outline)">
+                    {{ topics.length > 0 ? 'Select at least one' : 'Topics are unavailable right now — you can continue' }}
+                  </p>
                 </div>
 
                 <div v-if="topicsLoading" class="grid grid-cols-2 gap-3">
                   <div v-for="i in 8" :key="i" class="h-12 rounded-xl" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)" />
                 </div>
-                <div v-else class="grid grid-cols-2 gap-3">
+                <div v-else-if="topics.length > 0" class="grid grid-cols-2 gap-3">
                   <button
                     v-for="topic in topics" :key="topic.id"
                     type="button"
@@ -292,6 +296,9 @@ async function handleSignup() {
                     <Check v-if="selected.has(topic.id)" :size="16" style="color:#a078ff" />
                   </button>
                 </div>
+                <div v-else class="rounded-xl p-4 text-sm" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);color:var(--color-outline)">
+                  No topics could be loaded from the API.
+                </div>
 
                 <div class="flex gap-3 pt-2">
                   <button type="button" @click="step = 1"
@@ -299,7 +306,7 @@ async function handleSignup() {
                     style="border:1px solid var(--color-outline-variant);color:var(--color-on-background);background:rgba(255,255,255,0.06)">
                     Back
                   </button>
-                  <button type="submit" :disabled="loading || selected.size === 0"
+                  <button type="submit" :disabled="loading || (topics.length > 0 && selected.size === 0)"
                     class="group flex-1 font-black py-4 rounded-xl text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-50"
                     style="background:linear-gradient(135deg,#a078ff,#7b42ff);color:#fff;box-shadow:0 0 30px rgba(160,120,255,0.35)">
                     <Loader2 v-if="loading" :size="16" class="animate-spin" />
